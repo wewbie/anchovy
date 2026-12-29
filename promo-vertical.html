@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Anchovy 深海小鱼 · 宣传片（竖版）</title>
+<style>
+:root{--sand:#F7F4EC;--sea:#101519;--blue:#3D6EA5;--deep:#1C3A5E;--silver:#E8EEF3;--mute:#9DB4CB;--amber:#FFC24B;--green:#07C160;--cyan:#3FE0FF;--mapblue:#2F7CF6}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#070b0f;color:var(--sand);font-family:"PingFang SC","HarmonyOS Sans SC","Microsoft YaHei UI","Microsoft YaHei","Noto Sans SC",system-ui,sans-serif;user-select:none}
+h1,h2,h3,p{margin:0}
+.page{min-height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;padding:10px}
+.outer{position:relative;width:720px;border-radius:14px;overflow:hidden;box-shadow:0 30px 80px #000c}
+#stage{position:absolute;left:0;top:0;width:720px;height:1280px;transform-origin:0 0;overflow:hidden;cursor:pointer;
+  background:radial-gradient(ellipse at 50% 30%,#12304f 0%,#0c1d31 45%,#070d14 100%)}
+#stage *{animation-fill-mode:both;animation-play-state:paused}
+#stage [style*="--d"]{animation-delay:calc(var(--z,0s) + var(--d,0s))}
+.fish{display:block;overflow:visible}
+
+/* ---------- building blocks ---------- */
+.scene{position:absolute;inset:0;opacity:0;animation:scene 1s both}
+.pop{opacity:0;animation:pop .5s cubic-bezier(.2,.8,.2,1) both}
+.h1{position:absolute;left:0;right:0;top:64px;margin:0;text-align:center;font-size:44px;font-weight:800;line-height:1.22;letter-spacing:1px}
+.h1 small{color:var(--amber)}
+.quote{position:absolute;left:0;right:0;top:160px;text-align:center}
+.quote span{display:inline-flex;align-items:center;gap:10px;background:var(--sand);color:#0E2440;border-radius:999px 999px 999px 4px;padding:9px 24px;font-size:24px;font-weight:700}
+.quote svg{width:22px;height:22px}
+.lg{position:absolute;left:40px;right:40px;display:flex;align-items:center;gap:12px;font-size:21px;color:#D5E2EE;font-weight:700}
+.lg i{flex:none;width:30px;height:30px;border-radius:50%;background:var(--amber);color:#0E2440;font-style:normal;font-weight:800;font-size:16px;display:flex;align-items:center;justify-content:center}
+.lg small{display:block;font-size:15px;color:var(--mute);font-weight:400;margin-top:2px}
+.lg.warn i{background:#1C3A5E;color:var(--amber);box-shadow:inset 0 0 0 2px var(--amber)}
+.lg.ask i{background:#BA68C8;color:#fff}
+.lg.guide i{background:#4DD0C4;color:#062a2a}
+.lg.ok i{background:#81C784;color:#062a12}
+.legend{position:absolute;left:0;right:0;top:512px;display:flex;justify-content:center;gap:20px;font-size:17px;color:#D5E2EE}
+.legend span{display:flex;align-items:center;gap:7px}
+.legend i{width:12px;height:12px;border-radius:50%}
+.chip{position:absolute;left:0;right:0;text-align:center}
+.chip span{display:inline-flex;align-items:center;gap:8px;font-size:20px;font-weight:700;color:var(--sand);background:var(--deep);border:1px solid var(--blue);border-radius:999px;padding:9px 20px}
+.chip b{color:var(--amber)}
+
+/* phone */
+.phone{position:absolute;left:170px;top:600px;width:380px;height:640px;border-radius:46px;background:#05090d;padding:10px;box-shadow:0 30px 60px #000a}
+.phone::before{content:"";position:absolute;inset:-70px;background:radial-gradient(closest-side,#3d6ea566,transparent);z-index:-1}
+.screen{position:relative;width:360px;height:620px;border-radius:38px;overflow:hidden;background:#F2F3F5;font-family:inherit}
+.notch{position:absolute;left:50%;top:8px;width:80px;height:16px;margin-left:-40px;background:#05090d;border-radius:9px;z-index:12;pointer-events:none}
+.st{position:absolute;left:0;right:0;top:0;height:26px;display:flex;justify-content:space-between;padding:0 18px;font-size:11px;font-weight:700;color:#111;z-index:6;pointer-events:none}
+.st.l{color:var(--sand)}
+.frame{position:absolute;inset:0;opacity:0;animation:frame 1s both}
+.hd{position:absolute;left:0;right:0;top:0;height:56px;background:#EDEDED;display:flex;align-items:flex-end;justify-content:center;padding-bottom:9px;font-size:16px;font-weight:700;color:#111;z-index:5}
+.bk{position:absolute;left:14px;top:34px;font-size:22px;font-weight:400;line-height:1;color:#111;z-index:6}
+
+/* scan + boxes + pointers */
+.scan{position:absolute;left:0;right:0;top:0;height:70px;background:linear-gradient(transparent,#3FE0FF44,transparent);border-bottom:2px solid var(--cyan);opacity:0;z-index:8;pointer-events:none;animation:scan .55s ease-in both}
+.box{position:absolute;border:1.5px solid var(--cyan);border-radius:8px;visibility:hidden;z-index:7;pointer-events:none;animation:show .01s forwards,hide .01s forwards}
+.box b.bot{top:auto;bottom:-17px}
+.box b{position:absolute;left:-1px;top:-17px;background:var(--cyan);color:#06233a;font-size:10px;font-weight:700;padding:1px 6px;border-radius:4px 4px 4px 0;white-space:nowrap;line-height:1.3}
+.box .cr{position:absolute;width:7px;height:7px;border:2px solid var(--cyan)}
+.fp{position:absolute;left:0;top:0;width:36px;height:36px;margin:-18px;offset-rotate:0deg;opacity:0;z-index:10;pointer-events:none;filter:drop-shadow(0 3px 5px #0009);animation:dart .9s ease-in-out both}
+.hf{position:absolute;left:0;top:0;width:36px;height:36px;margin:-18px;border-radius:50%;background:radial-gradient(circle at 38% 32%,#FFE3D1,#F3B795 55%,#DE9570);border:2px solid #ffffffd0;box-shadow:0 6px 12px #0007;opacity:0;z-index:11;pointer-events:none;animation:press .9s ease-in-out both}
+.rip{position:absolute;width:46px;height:46px;margin:-23px;border-radius:50%;border:3px solid var(--amber);background:#FFC24B44;opacity:0;z-index:9;pointer-events:none;animation:tap .7s ease-out both}
+.typing{display:inline-block;clip-path:inset(-4px 100% -4px 0);animation:typing 1s steps(10,end) both}
+
+/* keyboard */
+.kb{position:absolute;left:0;right:0;bottom:0;height:150px;background:#D6DAE0;padding:6px 4px;z-index:5;display:flex;flex-direction:column;gap:4px}
+.kb div{flex:1;display:flex;gap:4px;justify-content:center}
+.kb span{flex:1;max-width:32px;background:#fff;border-radius:6px;box-shadow:0 1px 0 #0003}
+.kb .sp{max-width:190px}
+
+/* WeChat bits */
+.wall{position:absolute;inset:0;background:linear-gradient(170deg,#CFE3F5,#F6E7D8 60%,#F9D9C4)}
+.app{position:absolute;width:64px;text-align:center;font-size:12px;color:#222}
+.ic{display:block;width:56px;height:56px;border-radius:15px;margin:0 auto 4px;background:#D8DEE6}
+.ic.wx{background:var(--green);position:relative}
+.ic.wx::before{content:"";position:absolute;left:11px;top:14px;width:26px;height:19px;border-radius:11px;background:#fff}
+.ic.wx::after{content:"";position:absolute;left:22px;top:25px;width:22px;height:16px;border-radius:9px;background:#fff;box-shadow:-3px -3px 0 #07c160}
+.cht{position:absolute;left:0;display:flex;gap:10px;padding:10px 12px;align-items:center;width:100%}
+.av{width:40px;height:40px;border-radius:6px;flex:none}
+.cn{font-size:14px;color:#111;font-weight:600;line-height:1.3}
+.cp{font-size:12px;color:#888}
+.tabs{position:absolute;left:0;right:0;bottom:0;height:54px;background:#F7F7F7;border-top:1px solid #ddd;display:flex}
+.tabs span{flex:1;text-align:center;font-size:12px;color:#111;line-height:54px}
+.tabs span.on{color:#07C160}
+.row{position:absolute;left:0;right:0;height:50px;background:#fff;display:flex;align-items:center;gap:10px;padding:0 14px;font-size:14px;color:#111;border-bottom:1px solid #f1f1f1}
+.ri{width:24px;height:24px;border-radius:6px;background:#D8DEE6;flex:none}
+.cam{position:absolute;right:12px;top:31px;width:24px;height:20px;border:2px solid #111;border-radius:5px}
+.cam::after{content:"";position:absolute;left:6px;top:4px;width:7px;height:7px;border:2px solid #111;border-radius:50%}
+.post{position:absolute;left:12px;right:12px;display:flex;gap:9px}
+.post .av{border-radius:50%}
+.pn{font-size:13px;color:#576B95;font-weight:600;margin-bottom:3px}
+.pt{font-size:13px;color:#111;line-height:1.5}
+.ph{position:absolute;width:108px;height:108px;border-radius:4px}
+.sunset{background:linear-gradient(160deg,#FF9A6C,#FFC8A0 45%,#5B7FBF)}
+.tick{position:absolute;width:24px;height:24px;border-radius:50%;background:var(--green);color:#fff;font-size:15px;text-align:center;line-height:22px;border:2px solid #fff}
+.shade{position:absolute;inset:0;background:#0006;opacity:0;animation:fadeIn .3s both}
+.pub{position:absolute;right:14px;top:33px;color:var(--green);font-weight:800;font-size:15px;z-index:6}
+.like{display:inline-block;background:#F7F7F7;border-radius:4px;padding:2px 8px;font-size:11px;color:#576B95;font-weight:700}
+
+/* Anchovy chat bits */
+.dark{background:#0F1C2B}
+.ahd{position:absolute;left:0;right:0;top:0;height:56px;background:#132538;display:flex;align-items:flex-end;justify-content:center;gap:7px;padding-bottom:10px;color:var(--sand);font-weight:800;font-size:16px}
+.ub{position:absolute;right:10px;top:100px;max-width:260px;background:var(--blue);color:#fff;padding:9px 12px;border-radius:14px 14px 3px 14px;font-size:14px;line-height:1.4}
+.inp{position:absolute;left:10px;right:10px;bottom:12px;height:42px;background:#1E334A;border-radius:21px;display:flex;align-items:center;padding:0 6px 0 16px;color:var(--silver);font-size:14px}
+.snd{margin-left:auto;width:32px;height:32px;border-radius:50%;background:#2F6FB5;display:flex;align-items:center;justify-content:center;color:#fff;font-size:15px}
+
+/* floating window (AgentOverlay) */
+.win{position:absolute;top:30px;width:max-content;z-index:9;opacity:0}
+.hdr{display:flex;align-items:center;gap:6px;padding:6px;border-radius:999px;background:linear-gradient(#1F3F63,#132A44);border:1px solid #ffffff40;box-shadow:0 8px 24px #0008;color:#fff;font-size:13px;font-weight:700;white-space:nowrap}
+.pic{width:26px;height:26px;border-radius:50%;background:#ffffff2a;display:flex;align-items:center;justify-content:center;flex:none}
+.dots{position:relative;width:8px;height:8px;flex:none}
+.dots i{position:absolute;inset:0;border-radius:50%;background:#6EC1FF}
+.dots i.am{background:#FFB74D;visibility:hidden}.dots i.as{background:#BA68C8;visibility:hidden}
+.dots i.gd{background:#4DD0C4;visibility:hidden}.dots i.ok{background:#81C784;visibility:hidden}
+.sts{display:grid;padding:0 2px}
+.sts span{grid-area:1/1;visibility:hidden}
+.rb{width:24px;height:24px;border-radius:50%;background:#ffffff40;color:#fff;display:flex;align-items:center;justify-content:center;font-size:14px;flex:none;line-height:1}
+.rb.x{position:relative}
+.rb.x::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid #FFB74D;opacity:0;animation:ring 1.2s ease-in-out infinite;animation-delay:calc(var(--z,0s) + var(--rd,99s))}
+.onring{position:absolute;width:26px;height:26px;border-radius:50%;box-shadow:0 0 0 3px #fff,0 0 0 5px #3D6EA5;visibility:hidden;pointer-events:none}
+.school{position:absolute;left:-220px;top:900px;width:220px;height:100px}
+.school .fish{position:absolute}
+.body{position:absolute;top:calc(100% + 6px);left:0;width:280px;background:linear-gradient(#1F3F63,#132A44);border:1px solid #ffffff40;border-radius:18px;padding:12px 14px;opacity:0;box-shadow:0 10px 26px #000a}
+.body .dt{display:grid;font-size:13px;line-height:1.55;color:rgba(255,255,255,.9)}
+.body .dt span{grid-area:1/1;visibility:hidden}
+.bbtns{display:flex;gap:10px;margin-top:10px}
+.bbtns span{flex:1;height:36px;border-radius:18px;text-align:center;line-height:36px;font-size:14px;font-weight:700;color:#fff;background:rgba(255,255,255,.3)}
+.bbtns span.y{background:#2F6FB5}
+.qin{display:flex;gap:8px;margin-top:10px}
+.qin .qi{flex:1;height:36px;border-radius:18px;background:#ffffff14;display:grid;align-items:center;padding:0 12px;font-size:14px;color:#fff}
+.qin .qi em{font-style:normal;color:#ffffff88;grid-area:1/1}
+.qin .qi span{grid-area:1/1}
+.qin .qs{width:56px;height:36px;border-radius:18px;background:#2F6FB5;color:#fff;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.tab{position:absolute;right:0;top:290px;width:60px;padding:8px 0;border-radius:30px 0 0 30px;background:linear-gradient(#1F3F63,#132A44);border:1px solid #ffffff40;border-right:0;box-shadow:-6px 8px 24px #0008;display:flex;flex-direction:column;align-items:center;gap:9px;z-index:9;visibility:hidden}
+.tab .pic{width:32px;height:32px}
+.tab .rb{width:22px;height:22px;font-size:12px;background:transparent;border:1px solid #ffffff55}
+.wv{position:absolute;left:22px;top:0;width:0;height:0;z-index:9;visibility:hidden}
+.wv i{position:absolute;left:0;top:0;width:30px;height:30px;margin:-15px;border:2px solid #4DD0C4;border-radius:50%;clip-path:polygon(0 0,50% 0,50% 100%,0 100%);opacity:0;animation:wv 1.2s ease-out infinite}
+
+/* map */
+.sb{position:absolute;left:12px;right:12px;top:34px;height:40px;background:#fff;border-radius:20px;box-shadow:0 2px 8px #0002;font-size:14px;display:flex;align-items:center;padding:0 12px;gap:9px;color:#111;font-weight:600;z-index:5}
+.sb em{font-style:normal;color:#999;font-weight:400}
+.mag{width:12px;height:12px;border:2px solid #555;border-radius:50%;position:relative;flex:none}
+.mag::after{content:"";position:absolute;left:9px;top:9px;width:6px;height:2px;background:#555;transform:rotate(45deg)}
+.bs{position:absolute;left:0;right:0;bottom:0;height:200px;background:#fff;border-radius:18px 18px 0 0;box-shadow:0 -4px 16px #0003;padding:14px;color:#111}
+.bs .n{font-size:17px;font-weight:800}
+.bs .s{font-size:12px;color:#666;margin:3px 0 10px}
+.mode{display:flex;gap:6px}
+.mode span{font-size:11px;padding:5px 10px;border-radius:999px;background:#F2F3F5;color:#333}
+.mode span.on{background:#E8F0FE;color:#2F7CF6;font-weight:700}
+.go{position:absolute;left:12px;right:12px;bottom:12px;height:40px;background:#2F7CF6;color:#fff;border-radius:20px;text-align:center;line-height:40px;font-size:15px;font-weight:800}
+.route{stroke-dasharray:100;stroke-dashoffset:100;animation:draw 1s ease-in-out both}
+.nb{position:absolute;left:12px;right:12px;top:88px;background:#2F7CF6;color:#fff;border-radius:14px;padding:10px 14px}
+.nb b{display:block;font-size:22px;line-height:1.2}
+.nb span{font-size:12px;opacity:.9}
+.pin{position:absolute;width:14px;height:14px;margin:-7px;border-radius:50%;border:3px solid #fff;box-shadow:0 1px 4px #0006;z-index:4}
+.mover{position:absolute;left:0;top:0;width:22px;height:22px;margin:-11px;border-radius:50%;background:#2F7CF6;border:4px solid #fff;box-shadow:0 2px 6px #0007;opacity:0;z-index:5;animation:trace 2.4s linear both}
+
+/* draw */
+.tb{position:absolute;left:0;right:0;bottom:0;height:56px;background:#F2F3F5;display:flex;justify-content:center;gap:20px;align-items:center}
+.tb span{width:26px;height:26px;border-radius:50%;box-shadow:0 0 0 2px #fff}
+.tb span.on{box-shadow:0 0 0 3px #fff,0 0 0 5px #3D6EA5}
+.str{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:100;stroke-dashoffset:100;animation:draw 1s ease-in-out both}
+.follow{animation:trace 1s ease-in-out both}
+.spk{position:absolute;width:14px;height:14px;background:var(--amber);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);opacity:0;animation:spark 1.2s ease-out both}
+
+/* guide */
+.gc{position:absolute;left:20px;width:320px;height:120px;border-radius:22px;color:#fff;font-size:26px;font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.gc small{font-size:15px;font-weight:400;opacity:.9}
+.ring{position:absolute;left:10px;top:90px;width:340px;height:140px;border-radius:28px;border:4px solid var(--amber);opacity:0;animation:ring 1.4s ease-in-out infinite}
+.co{position:absolute;right:18px;top:150px;background:var(--amber);color:#0E2440;font-weight:800;font-size:15px;border-radius:999px;padding:7px 14px}
+.bigav{position:absolute;left:120px;top:120px;width:120px;height:120px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#FFD3B0,#E59A6F)}
+.cbtns{position:absolute;left:0;right:0;top:372px;display:flex;justify-content:center;gap:34px}
+.cbtns span{width:52px;height:52px;border-radius:50%;background:#E9EAEC;display:block}
+.cbtns span.r{background:#E5484D}
+
+/* opening / ending */
+.pair{position:absolute;left:0;right:0;top:400px;display:flex;justify-content:center;align-items:center;gap:22px;font-size:54px;font-weight:800;animation:pairUp .9s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--z) + 4.4s)}
+.pair b{color:var(--amber)}
+.conn{position:relative;width:150px;height:4px}
+.conn .pl{position:absolute;left:0;top:0;height:4px;background:var(--amber);border-radius:2px;width:0;animation:grow 1.4s both;animation-delay:calc(var(--z) + 1.4s)}
+.conn svg{position:absolute;left:0;top:-9px;width:22px;height:22px;animation:swimLine 1.4s linear both;animation-delay:calc(var(--z) + 1.4s)}
+.t1,.t2,.t3,.t4,.e1,.e2,.e3{position:absolute;left:0;right:0;text-align:center}
+.t1{top:560px;font-size:100px;font-weight:900;letter-spacing:12px;line-height:1.2}
+.t2{top:700px;font-size:24px;letter-spacing:16px;color:var(--amber);font-weight:700}
+.t3{top:764px;font-size:36px;font-weight:700}
+.t4{top:830px;font-size:21px;color:var(--mute);letter-spacing:1px}
+.bigfish{position:absolute;left:0;top:1010px;width:130px;animation:cross 7s linear both;animation-delay:calc(var(--z) + .4s)}
+.df{position:absolute;left:-80px;width:38px;opacity:.14;filter:brightness(0) invert(1);animation:drift linear infinite}
+.ray{position:absolute;top:-120px;width:170px;height:760px;background:linear-gradient(#ffffff12,transparent);transform:skewX(-18deg);filter:blur(10px);animation:sway 9s ease-in-out infinite}
+.endfish{position:absolute;left:285px;top:470px;width:150px;animation:swimIn 1.6s cubic-bezier(.2,.8,.2,1) both,bob 2.4s ease-in-out infinite;animation-delay:calc(var(--z) + .3s),calc(var(--z) + 2s)}
+.e1{top:640px;font-size:64px;font-weight:900;letter-spacing:4px}
+.e2{top:750px;font-size:32px;color:#C9D8E6;font-weight:600}
+.e3{top:830px;font-size:20px;color:var(--amber);letter-spacing:4px;font-weight:700}
+.bub{position:absolute;bottom:-40px;border-radius:50%;border:1.5px solid #B9CADB66;background:radial-gradient(circle at 35% 30%,#ffffff2e,#ffffff00 60%);animation:rise linear infinite}
+
+/* ---------- keyframes ---------- */
+@keyframes scene{0%{opacity:0}5%{opacity:1}95%{opacity:1}100%{opacity:0}}
+@keyframes frame{0%{opacity:0}6%{opacity:1}94%{opacity:1}100%{opacity:0}}
+@keyframes pop{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes show{to{visibility:visible}}
+@keyframes hide{to{visibility:hidden}}
+@keyframes bshow{to{opacity:1}}
+@keyframes bhide{to{opacity:0}}
+@keyframes spring{0%{scale:.6}60%{scale:1.08}100%{scale:1}}
+@keyframes tap{0%{opacity:0;transform:scale(.3)}15%{opacity:1;transform:scale(.6)}70%{opacity:.9;transform:scale(1.5)}100%{opacity:0;transform:scale(1.9)}}
+@keyframes press{0%{offset-distance:0%;opacity:0}12%{opacity:1}55%{offset-distance:100%;scale:1}68%{scale:.78}80%{scale:1;opacity:1}100%{offset-distance:100%;opacity:0}}
+@keyframes dart{0%{offset-distance:0%;opacity:0}12%{opacity:1}50%{offset-distance:100%;scale:1}60%{scale:.8}70%{scale:1}85%{opacity:1}100%{offset-distance:100%;opacity:0}}
+@keyframes trace{0%{offset-distance:0%;opacity:0}10%{opacity:1}90%{opacity:1}100%{offset-distance:100%;opacity:0}}
+@keyframes typing{from{clip-path:inset(-4px 100% -4px 0)}to{clip-path:inset(-4px -4px -4px 0)}}
+@keyframes grow{to{width:150px}}
+@keyframes swimLine{from{translate:0 0}to{translate:128px 0}}
+@keyframes pairUp{from{transform:none}to{transform:translateY(-150px) scale(.62)}}
+@keyframes cross{0%{transform:translate(-170px,0)}25%{transform:translate(150px,-18px)}50%{transform:translate(400px,0)}75%{transform:translate(620px,-18px)}100%{transform:translate(900px,0)}}
+@keyframes drift{0%{transform:translate(0,0)}50%{transform:translate(450px,-26px)}100%{transform:translate(900px,0)}}
+@keyframes swimIn{from{transform:translateX(-520px);opacity:0}30%{opacity:1}to{transform:none;opacity:1}}
+@keyframes cross2{from{transform:translate(0,0)}to{transform:translate(1180px,0)}}
+@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -10px}}
+@keyframes rise{0%{transform:translateY(0);opacity:0}10%{opacity:.8}90%{opacity:.5}100%{transform:translateY(-1400px);opacity:0}}
+@keyframes sway{0%,100%{opacity:.45;translate:0 0}50%{opacity:.9;translate:30px 0}}
+@keyframes ring{0%{opacity:0;transform:scale(.92)}40%{opacity:1;transform:scale(1)}100%{opacity:.4;transform:scale(1.06)}}
+@keyframes draw{0%{stroke-dashoffset:100;opacity:0}1%{opacity:1}to{stroke-dashoffset:0;opacity:1}}
+@keyframes scan{0%{top:0;opacity:0}15%{opacity:1}100%{top:620px;opacity:0}}
+@keyframes kbUp{from{translate:0 150px}to{translate:0 0}}
+@keyframes kbDown{from{translate:0 0}to{translate:0 150px}}
+@keyframes wv{0%{scale:.3;opacity:0}30%{opacity:1}100%{scale:1.7;opacity:0}}
+@keyframes spark{0%{opacity:0;transform:scale(.2) rotate(0)}30%{opacity:1}100%{opacity:0;transform:scale(1.6) rotate(90deg)}}
+/* pill trajectories (translate + visibility, one keyframe set per scene) */
+@keyframes p2all{0%{translate:0 0;opacity:0}23.5%{translate:0 0;opacity:0}23.7%{translate:0 0;opacity:1}43.6%{translate:0 0;opacity:1}52.7%{translate:40px 500px;opacity:1}63.5%{translate:40px 500px;opacity:1}63.7%{translate:40px 500px;opacity:0}74.5%{translate:40px 500px;opacity:0}74.7%{translate:0 0;opacity:1}100%{translate:0 0;opacity:1}}
+@keyframes p3all{0%{translate:0 0;opacity:0}1%{translate:0 0;opacity:1}22%{translate:0 0;opacity:1}25.5%{translate:-80px 500px;opacity:1}54.3%{translate:-80px 500px;opacity:1}57.5%{translate:-80px 300px;opacity:1}89%{translate:-80px 300px;opacity:1}89.3%{translate:-80px 300px;opacity:0}100%{translate:-80px 300px;opacity:0}}
+@keyframes p4all{0%{opacity:0}1%{opacity:1}88%{opacity:1}88.5%{opacity:0}100%{opacity:0}}
+@keyframes p5all{0%{opacity:0}1%{opacity:1}13%{opacity:1}13.3%{opacity:0}66%{opacity:0}66.3%{opacity:1}85%{opacity:1}85.3%{opacity:0}100%{opacity:0}}
+@keyframes p6all{0%{translate:0 420px;opacity:0}1%{translate:0 420px;opacity:1}95%{translate:0 420px;opacity:1}95.5%{translate:0 420px;opacity:0}100%{translate:0 420px;opacity:0}}
+
+/* ---------- controls ---------- */
+.bar{width:min(720px,96vw);display:flex;align-items:center;gap:12px;font-size:14px;color:#C9D8E6}
+.bar button{width:40px;height:36px;border-radius:8px;border:1px solid #3D6EA5;background:#1C3A5E;color:var(--sand);font-size:15px;cursor:pointer}
+.bar input[type=range]{flex:1;accent-color:#FFC24B;cursor:pointer;min-width:0}
+.bar label{display:flex;align-items:center;gap:5px;cursor:pointer}
+.hint{font-size:12px;color:#6F859B}
+</style>
+</head>
+<body>
+<div class="page">
+  <div class="outer" id="outer">
+  <div id="stage">
+
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <symbol id="fish" viewBox="0 0 24 24">
+        <path fill="#2A5383" d="M7.5,12 L2,7.5 L3.2,12 L2,16.5 Z"/>
+        <path fill="#2A5383" d="M9.5,7.9 C11,4.6 13.5,4.4 15.2,7.2 C13.3,7.1 11.3,7.4 9.5,7.9 Z"/>
+        <path fill="#2A5383" d="M10.5,17 C11.5,19.6 13.5,19.8 15,18.4 C13.4,18.5 11.9,18 10.5,17 Z"/>
+        <path fill="#3D6EA5" d="M20,12 C17.5,7 11,5.5 6,12 C11,18.5 17.5,17 20,12 Z"/>
+        <path fill="#E8EEF3" d="M20,12 C17.5,17 11,18.5 6,12 C11,13.6 17.5,13.4 20,12 Z"/>
+        <path fill="#B9CADB" d="M19.2,11.9 C16,10.6 11,10.6 6.6,11.9 C11,13.2 16,13.2 19.2,11.9 Z"/>
+        <circle fill="#0E2440" cx="17.2" cy="10.4" r="1.1"/><circle fill="#fff" cx="17.55" cy="10" r=".35"/>
+      </symbol>
+      <symbol id="fishm" viewBox="0 0 24 24">
+        <path fill="currentColor" d="M20,12 C17.5,7 11,5.5 6,12 C11,18.5 17.5,17 20,12 Z"/>
+        <path fill="currentColor" d="M7.5,12 L2,7.5 L3.2,12 L2,16.5 Z"/>
+        <path fill="currentColor" d="M9.5,7.9 C11,4.6 13.5,4.4 15.2,7.2 C13.3,7.1 11.3,7.4 9.5,7.9 Z"/>
+        <path fill="currentColor" d="M10.5,17 C11.5,19.6 13.5,19.8 15,18.4 C13.4,18.5 11.9,18 10.5,17 Z"/>
+        <circle fill="#132A44" cx="17.2" cy="10.4" r="1.1"/>
+      </symbol>
+    </svg>
+
+    <!-- ambient: light rays, bubbles, drifting silhouettes -->
+    <span class="ray" style="left:90px"></span>
+    <span class="ray" style="left:330px;animation-delay:-3s"></span>
+    <span class="ray" style="left:540px;animation-delay:-6s"></span>
+    <span class="bub" style="left:8%;width:14px;height:14px;animation-duration:11s;animation-delay:-2s"></span>
+    <span class="bub" style="left:22%;width:9px;height:9px;animation-duration:9s;animation-delay:-7s"></span>
+    <span class="bub" style="left:38%;width:18px;height:18px;animation-duration:14s;animation-delay:-5s"></span>
+    <span class="bub" style="left:58%;width:8px;height:8px;animation-duration:8s;animation-delay:-1s"></span>
+    <span class="bub" style="left:70%;width:12px;height:12px;animation-duration:12s;animation-delay:-9s"></span>
+    <span class="bub" style="left:84%;width:16px;height:16px;animation-duration:13s;animation-delay:-6s"></span>
+    <span class="bub" style="left:94%;width:10px;height:10px;animation-duration:10s;animation-delay:-4s"></span>
+    <span class="bub" style="left:48%;width:11px;height:11px;animation-duration:10s;animation-delay:-8s"></span>
+    <svg class="fish df" style="top:250px;animation-duration:30s;animation-delay:-8s"><use href="#fish"/></svg>
+    <svg class="fish df" style="top:520px;animation-duration:34s;animation-delay:-20s;width:26px"><use href="#fish"/></svg>
+    <svg class="fish df" style="top:760px;animation-duration:28s;animation-delay:-14s;width:44px"><use href="#fish"/></svg>
+    <svg class="fish df" style="top:1080px;animation-duration:36s;animation-delay:-4s;width:30px"><use href="#fish"/></svg>
+    <!-- 1 · opening -->
+    <section class="scene" style="--z:0s;animation-delay:0s;animation-duration:8s">
+      <div class="pair">
+        <span class="pop" style="--d:.6s"><b>An</b>droid</span>
+        <span class="conn"><span class="pl"></span><svg class="fish"><use href="#fish"/></svg></span>
+        <span class="pop" style="--d:3.2s"><b>An</b>chovy</span>
+      </div>
+      <h1 class="t1 pop" style="--d:4.6s">深海小鱼</h1>
+      <div class="t2 pop" style="--d:5.1s">ANCHOVY</div>
+      <div class="t3 pop" style="--d:5.6s">会说一句话，手机就自己会动</div>
+      <div class="t4 pop" style="--d:6.2s">为 Android 打造的 AI 手机助手 · 无需 Root</div>
+      <svg class="fish bigfish"><use href="#fish"/></svg>
+      <div class="school" style="animation:cross2 6.5s linear calc(var(--z) + .3s) both">
+        <svg class="fish" style="left:0;top:30px;width:30px"><use href="#fish"/></svg>
+        <svg class="fish" style="left:50px;top:0;width:24px"><use href="#fish"/></svg>
+        <svg class="fish" style="left:56px;top:58px;width:26px"><use href="#fish"/></svg>
+        <svg class="fish" style="left:110px;top:22px;width:34px"><use href="#fish"/></svg>
+        <svg class="fish" style="left:170px;top:40px;width:22px"><use href="#fish"/></svg>
+      </div>
+    </section>
+
+    <!-- 2 · the floating window -->
+    <section class="scene" style="--z:8s;animation-delay:8s;animation-duration:11s">
+      <h2 class="h1 pop" style="--d:.2s;top:56px">任务一开始，屏幕上<br>就浮出「<small>一扇小窗</small>」</h2>
+      <div class="lg pop" style="--d:2.8s;top:240px"><i>a</i><div>看得见进度<small>小窗写着它正在做第几步</small></div></div>
+      <div class="lg pop" style="--d:4.6s;top:306px"><i>b</i><div>不挡手<small>拖到哪儿都行 · 它也会自己挪到角落</small></div></div>
+      <div class="lg pop" style="--d:6.6s;top:372px"><i>c</i><div>能收成一个小点<small>贴在屏幕边上，点小鱼就回来</small></div></div>
+      <div class="lg pop" style="--d:8.4s;top:438px"><i>d</i><div>✕ 一键停止<small>随时停下，任务不会失控</small></div></div>
+      <div class="legend pop" style="--d:9.4s"><span><i style="background:#6EC1FF"></i>蓝 进行中</span><span><i style="background:#FFB74D"></i>橙 等你批准</span><span><i style="background:#81C784"></i>绿 完成</span></div>
+
+      <div class="phone"><div class="notch"></div><div class="screen dark">
+        <!-- Anchovy chat: the user asks -->
+        <div class="frame" style="animation-duration:2.4s;animation-delay:calc(var(--z) + 0s)">
+          <div class="ahd"><svg class="fish" style="width:20px;height:20px"><use href="#fish"/></svg>Anchovy</div>
+          <div class="st l"><span>9:41</span><span>5G ▮▮▮</span></div>
+          <div class="ub pop" style="--d:1.7s">把今天的照片发个朋友圈</div>
+          <div class="inp"><span style="animation:typing .8s steps(10,end) calc(var(--z) + .2s) both,hide .01s calc(var(--z) + 1.7s) forwards">把今天的照片发个朋友圈</span><span class="snd">↑</span></div>
+        </div>
+        <!-- human: taps send -->
+        <div class="hf" style="offset-path:path('M328 700 L328 587');--d:1.2s"></div>
+        <!-- home: the pill springs in -->
+        <div class="frame" style="animation-duration:8.6s;animation-delay:calc(var(--z) + 2.4s)">
+          <div class="wall"></div><div class="st"><span>9:41</span><span>5G ▮▮▮</span></div>
+          <div class="scan" style="--d:2.5s"></div>
+          <div class="box" style="left:18px;top:84px;width:64px;height:80px;animation:show .01s calc(var(--z) + 2.9s) forwards,hide .01s calc(var(--z) + 4.3s) forwards"><b>微信</b><span class="cr" style="left:-4px;top:-4px"></span><span class="cr" style="right:-4px;bottom:-4px"></span></div>
+          <div class="app" style="left:22px;top:100px"><span class="ic wx"></span>微信</div>
+          <div class="app" style="left:106px;top:100px"><span class="ic" style="background:linear-gradient(#6CF,#3D6EA5)"></span>地图</div>
+          <div class="app" style="left:190px;top:100px"><span class="ic" style="background:linear-gradient(#FFE27A,#F0A23A)"></span>相机</div>
+          <div class="app" style="left:274px;top:100px"><span class="ic" style="background:#B9CADB"></span>设置</div>
+          <div class="app" style="left:22px;top:200px"><span class="ic" style="background:#C9D8E6"></span>相册</div>
+          <div class="app" style="left:106px;top:200px"><span class="ic" style="background:#E6D2C3"></span>日历</div>
+          <div class="app" style="left:190px;top:200px"><span class="ic" style="background:#CFE0CF"></span>笔记</div>
+          <div class="app" style="left:274px;top:200px"><span class="ic" style="background:#3D6EA5"></span>家人</div>
+          <div style="position:absolute;left:16px;right:16px;bottom:14px;height:80px;border-radius:24px;background:#ffffff55"></div>
+          <div class="app" style="left:50px;bottom:18px;top:auto"><span class="ic" style="background:#E5A0A0"></span>电话</div>
+          <div class="app" style="left:148px;bottom:18px;top:auto"><span class="ic" style="background:#A8D8A8"></span>信息</div>
+          <div class="app" style="left:246px;bottom:18px;top:auto"><span class="ic" style="background:#9FC0E0"></span>浏览器</div>
+        </div>
+        <!-- human: drags the pill to a corner -->
+        <div class="hf" style="offset-path:path('M130 52 L130 552');--d:4.8s;animation-duration:1s"></div>
+        <!-- human: taps the edge tab's fish -->
+        <div class="hf" style="offset-path:path('M150 420 L30 314');--d:7.6s"></div>
+        <!-- edge tab -->
+        <div class="tab" style="animation:show .01s calc(var(--z) + 7s) forwards,spring .4s calc(var(--z) + 7s) forwards,hide .01s calc(var(--z) + 8.1s) forwards">
+          <span class="pic"><svg class="fish" style="width:24px;height:24px;color:#BFE3FF"><use href="#fishm"/></svg></span>
+          <span class="dots"><i></i></span>
+          <span class="rb">✕</span>
+        </div>
+        <!-- the floating pill -->
+        <div class="win" style="left:0;right:0;margin:0 auto;animation:p2all 11s calc(var(--z) + 0s) both,spring .5s calc(var(--z) + 2.6s) both,spring .5s calc(var(--z) + 8.2s) forwards">
+          <div class="hdr">
+            <span class="pic"><svg class="fish" style="width:20px;height:20px;color:#BFE3FF"><use href="#fishm"/></svg></span>
+            <span class="dots"><i></i></span>
+            <span class="sts"><span style="animation:show .01s calc(var(--z) + 2.6s) forwards,hide .01s calc(var(--z) + 4s) forwards">思考中…</span><span style="animation:show .01s calc(var(--z) + 4s) forwards">第 1 步：打开微信</span></span>
+            <span class="rb">–</span><span class="rb x" style="--rd:8.3s">✕</span>
+          </div>
+        </div>
+      </div></div>
+    </section>
+
+    <!-- 3 · WeChat Moments -->
+    <section class="scene" style="--z:19s;animation-delay:19s;animation-duration:14s">
+      <h2 class="h1 pop" style="--d:.2s">发朋友圈，<small>一句话</small>的事</h2>
+      <div class="quote pop" style="--d:.4s"><span><svg class="fish"><use href="#fish"/></svg>把今天的照片发个朋友圈</span></div>
+      <div class="lg pop" style="--d:.4s;top:236px"><i>1</i><div>打开微信<small>桌面上找到了绿色图标</small></div></div>
+      <div class="lg pop" style="--d:1.9s;top:294px"><i>2</i><div>进入朋友圈<small>底栏第三个标签「发现」</small></div></div>
+      <div class="lg pop" style="--d:3.3s;top:352px"><i>3</i><div>选中一张晚霞照片<small>九张里，挑了这张橙色的</small></div></div>
+      <div class="lg pop" style="--d:4.9s;top:410px"><i>4</i><div>打字配上心情<small>配文：今天的晚霞，真好看。</small></div></div>
+      <div class="lg warn pop" style="--d:7.6s;top:468px"><i>!</i><div>发布前，先问过你<small>发布类操作，先等你点头</small></div></div>
+      <div class="lg ok pop" style="--d:9.8s;top:526px"><i>✓</i><div>已发布<small>朋友圈里已经能看到</small></div></div>
+
+      <div class="phone"><div class="notch"></div><div class="screen">
+        <!-- home -->
+        <div class="frame" style="animation-duration:1.6s;animation-delay:calc(var(--z) + 0s)">
+          <div class="wall"></div><div class="st"><span>9:41</span><span>5G ▮▮▮</span></div>
+          <div class="scan" style="--d:.05s"></div>
+          <div class="box" style="left:18px;top:84px;width:64px;height:80px;animation:show .01s calc(var(--z) + .3s) forwards,hide .01s calc(var(--z) + 1.5s) forwards"><b>微信</b><span class="cr" style="left:-4px;top:-4px"></span><span class="cr" style="right:-4px;bottom:-4px"></span></div>
+          <div class="app" style="left:22px;top:100px"><span class="ic wx"></span>微信</div>
+          <div class="app" style="left:106px;top:100px"><span class="ic" style="background:linear-gradient(#6CF,#3D6EA5)"></span>地图</div>
+          <div class="app" style="left:190px;top:100px"><span class="ic" style="background:linear-gradient(#FFE27A,#F0A23A)"></span>相机</div>
+          <div class="app" style="left:274px;top:100px"><span class="ic" style="background:#B9CADB"></span>设置</div>
+          <div class="app" style="left:22px;top:200px"><span class="ic" style="background:#C9D8E6"></span>相册</div>
+          <div class="app" style="left:106px;top:200px"><span class="ic" style="background:#E6D2C3"></span>日历</div>
+          <div class="app" style="left:190px;top:200px"><span class="ic" style="background:#CFE0CF"></span>笔记</div>
+          <div class="app" style="left:274px;top:200px"><span class="ic" style="background:#3D6EA5"></span>家人</div>
+        </div>
+        <svg class="fish fp" style="offset-path:path('M-40 230 L54 128');--d:.35s"><use href="#fish"/></svg>
+        <div class="rip" style="left:54px;top:128px;--d:.8s"></div>
+        <!-- WeChat main -->
+        <div class="frame" style="animation-duration:1.4s;animation-delay:calc(var(--z) + 1.6s)">
+          <div class="hd">微信</div><div class="st"><span>9:41</span><span>5G ▮▮▮</span></div>
+          <div class="scan" style="--d:1.65s"></div>
+          <div class="cht" style="top:66px"><span class="av" style="background:#E5A0A0"></span><div><div class="cn">家庭群</div><div class="cp">妈妈：晚上回来吃饭吗</div></div></div>
+          <div class="cht" style="top:128px"><span class="av" style="background:#9FC0E0"></span><div><div class="cn">老王</div><div class="cp">[图片]</div></div></div>
+          <div class="cht" style="top:190px"><span class="av" style="background:#A8D8A8"></span><div><div class="cn">社区通知</div><div class="cp">明天停水检修</div></div></div>
+          <div class="cht" style="top:252px"><span class="av" style="background:#E0D0A0"></span><div><div class="cn">李医生</div><div class="cp">好的，记得按时吃药</div></div></div>
+          <div class="box" style="left:176px;top:560px;width:98px;height:58px;animation:show .01s calc(var(--z) + 1.85s) forwards,hide .01s calc(var(--z) + 2.5s) forwards"><b>发现</b><span class="cr" style="left:-4px;top:-4px"></span><span class="cr" style="right:-4px;bottom:-4px"></span></div>
+          <div class="tabs"><span class="on">微信</span><span>通讯录</span><span>发现</span><span>我</span></div>
+        </div>
+        <svg class="fish fp" style="offset-path:path('M60 500 L225 592');--d:1.9s"><use href="#fish"/></svg>
+        <div class="rip" style="left:225px;top:592px;--d:2.35s"></div>
+        <!-- Moments: pill covers the camera, so it moves away first -->
+        <div class="frame" style="animation-duration:1.6s;animation-delay:calc(var(--z) + 3s)">
+          <div class="hd">朋友圈</div><div class="st"><span>9:41</span><span>5G ▮▮▮</span></div><span class="bk">‹</span><div class="cam"></div>
+          <div class="scan" style="--d:3.05s"></div>
+          <div class="post" style="top:72px"><span class="av" style="background:#9FC0E0"></span><div><div class="pn">老王</div><div class="pt">周末去爬山，风景真好。</div></div></div>
+          <div class="post" style="top:160px"><span class="av" style="background:#A8D8A8"></span><div><div class="pn">小林</div><div class="pt">新买的咖啡豆，香！</div></div></div>
+          <div class="box" style="left:320px;top:22px;width:30px;height:30px;animation:show .01s calc(var(--z) + 3.3s) forwards,hide .01s calc(var(--z) + 3.7s) forwards"><b class="bot">相机</b><span class="cr" style="left:-4px;top:-4px"></span><span class="cr" style="right:-4px;bottom:-4px"></span></div>
+        </div>
+        <svg class="fish fp" style="offset-path:path('M120 400 L337 41');--d:3.8s"><use href="#fish"/></svg>
+        <div class="rip" style="left:337px;top:41px;--d:4.25s"></div>
+        <!-- picker -->
+        <div class="frame" style="animation-duration:1.4s;animation-delay:calc(var(--z) + 4.6s)">
+          <div class="hd">所有照片</div><div class="st"><span>9:41</span><span>5G ▮▮▮</span></div><span class="bk">‹</span>
+          <div class="scan" style="--d:4.65s"></div>
+          <span class="ph sunset" style="left:6px;top:70px"></span>
+          <span class="ph" style="left:120px;top:70px;background:#D9E2D0"></span>
+          <span class="ph" style="left:234px;top:70px;background:#E8DCC8"></span>
+          <span class="ph" style="left:6px;top:184px;background:#CFD9E6"></span>
+          <span class="ph" style="left:120px;top:184px;background:#E6CFC0"></span>
+          <span class="ph" style="left:234px;top:184px;background:#D5E3DA"></span>
+          <span class="ph" style="left:6px;top:298px;background:#E3D6EA"></span>
+          <span class="ph" style="left:120px;top:298px;background:#DDE8EE"></span>
+          <span class="ph" style="left:234px;top:298px;background:#EAD9C5"></span>
+          <div class="box" style="left:2px;top:66px;width:116px;height:116px;animation:show .01s calc(var(--z) + 4.85s) forwards,hide .01s calc(var(--z) + 5.3s) forwards"><b>晚霞照片</b><span class="cr" style="left:-4px;top:-4px"></span><span class="cr" style="right:-4px;bottom:-4px"></span></div>
+          <span class="tick pop" style="left:90px;top:72px;--d:5.3s">✓</span>
+        </div>
+        <svg class="fish fp" style="offset-path:path('M250 250 L60 124');--d:4.95s"><use href="#fish"/></svg>
+        <div class="rip" style="left:60px;top:124px;--d:5.4s"></div>
+        <!-- compose: keyboard slides up, agent types, then taps 发表 -->
+        <div class="frame" style="animation-duration:3.7s;animation-delay:calc(var(--z) + 6s)">
+          <div class="hd" style="background:#fff"></div><div class="pub">发表</div><div class="st"><span>9:41</span><span>5G ▮▮▮</span></div><span class="bk">‹</span>
+          <div style="position:absolute;left:14px;right:14px;top:100px;font-size:15px;line-height:1.6;color:#111"><span class="typing" style="--d:6.3s;animation-duration:.8s">今天的晚霞，真好看。</span></div>
+          <span class="ph sunset pop" style="left:14px;top:160px;width:110px;height:110px;--d:6.1s"></span>
+          <div class="kb" style="animation:kbUp .3s calc(var(--z) + 6.1s) both,kbDown .3s calc(var(--z) + 7.6s) forwards">
+            <div><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+            <div><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+            <div><span></span><span></span><span class="sp"></span><span></span><span></span></div>
+          </div>
+          <div class="box" style="left:298px;top:28px;width:50px;height:32px;animation:show .01s calc(var(--z) + 7s) forwards,hide .01s calc(var(--z) + 7.5s) forwards"><b class="bot">发表</b><span class="cr" style="left:-4px;top:-4px"></span><span class="cr" style="right:-4px;bottom:-4px"></span></div>
+          <div class="shade" style="--d:7.6s"></div>
+        </div>
+        <svg class="fish fp" style="offset-path:path('M180 330 L323 43');--d:7.05s"><use href="#fish"/></svg>
+        <div class="rip" style="left:323px;top:43px;--d:7.5s"></div>
+        <!-- human: taps 允许 -->
+        <div class="hf" style="offset-path:path('M210 560 L210 457');--d:9s"></div>
+        <!-- result -->
+        <div class="frame" style="animation-duration:4.3s;animation-delay:calc(var(--z) + 9.7s)">
+          <div class="hd">朋友圈</div><div class="st"><span>9:41</span><span>5G ▮▮▮</span></div><span class="bk">‹</span>
+          <div class="post" style="top:70px"><span class="av" style="background:#3D6EA5"></span><div>
+            <div class="pn">我</div><div class="pt">今天的晚霞，真好看。</div>
+            <span class="sunset" style="display:block;width:160px;height:120px;margin-top:6px;border-radius:4px"></span>
+            <div style="font-size:11px;color:#889;margin-top:5px">刚刚</div>
+            <span class="like pop" style="--d:10.5s">♥ 赞</span>
+          </div></div>
+        </div>
+        <!-- the floating pill: moves away from the camera, expands for approval, turns green -->
+        <div class="win" style="left:auto;right:10px;animation:p3all 14s calc(var(--z) + 0s) both,spring .5s calc(var(--z) + .1s) both">
+          <div class="hdr">
+            <span class="pic"><svg class="fish" style="width:20px;height:20px;color:#BFE3FF"><use href="#fishm"/></svg></span>
+            <span class="dots"><i></i><i class="am" style="animation:show .01s calc(var(--z) + 7.6s) forwards"></i><i class="ok" style="animation:show .01s calc(var(--z) + 9.7s) forwards"></i></span>
+            <span class="sts">
+              <span style="animation:show .01s calc(var(--z) + .3s) forwards,hide .01s calc(var(--z) + 1.9s) forwards">第 1 步：打开微信</span>
+              <span style="animation:show .01s calc(var(--z) + 1.9s) forwards,hide .01s calc(var(--z) + 3.3s) forwards">第 2 步：进入朋友圈</span>
+              <span style="animation:show .01s calc(var(--z) + 3.3s) forwards,hide .01s calc(var(--z) + 4.9s) forwards">第 3 步：选一张晚霞照片</span>
+              <span style="animation:show .01s calc(var(--z) + 4.9s) forwards,hide .01s calc(var(--z) + 6.3s) forwards">第 4 步：写点文字</span>
+              <span style="animation:show .01s calc(var(--z) + 6.3s) forwards,hide .01s calc(var(--z) + 7.6s) forwards">第 5 步：点「发表」</span>
+              <span style="animation:show .01s calc(var(--z) + 7.6s) forwards,hide .01s calc(var(--z) + 9.7s) forwards">需要批准</span>
+              <span style="animation:show .01s calc(var(--z) + 9.7s) forwards">完成 · 已发布到朋友圈</span>
+            </span>
+            <span class="rb">–</span><span class="rb x">✕</span>
+          </div>
+          <div class="body" style="animation:bshow .01s calc(var(--z) + 7.9s) forwards,bhide .01s calc(var(--z) + 9.7s) forwards">
+            <div class="dt"><span style="animation:show .01s calc(var(--z) + 7.9s) forwards">即将点按「发表」：这是发布类操作，所有朋友都会看到。要继续吗？</span></div>
+            <div class="bbtns"><span>拒绝</span><span class="y">允许</span></div>
+          </div>
+        </div>
+      </div></div>
+    </section>
+
+    <!-- 4 · navigation -->
+    <section class="scene" style="--z:33s;animation-delay:33s;animation-duration:12s">
+      <h2 class="h1 pop" style="--d:.2s">出门导航，<small>开口</small>就行</h2>
+      <div class="quote pop" style="--d:.4s"><span><svg class="fish"><use href="#fish"/></svg>带我去西湖</span></div>
+      <div class="lg pop" style="--d:.4s;top:236px"><i>1</i><div>打开地图，搜好地点<small>搜索框里输入「西湖」</small></div></div>
+      <div class="lg ask pop" style="--d:1.6s;top:306px"><i>?</i><div>拿不准的，它会问 · 你回了「走路」<small>步行 25 分钟，路线选好了</small></div></div>
+      <div class="lg pop" style="--d:5.2s;top:376px"><i>2</i><div>选好路线，点「开始导航」<small>蓝色路线出现在地图上</small></div></div>
+      <div class="lg ok pop" style="--d:7.6s;top:446px"><i>✓</i><div>开始导航<small>沿湖滨路，向北 400 米</small></div></div>
+
+      <div class="phone"><div class="notch"></div><div class="screen">
+        <!-- search -->
+        <div class="frame" style="animation-duration:4.2s;animation-delay:calc(var(--z) + 0s)">
+          <svg width="360" height="620" style="position:absolute;left:0;top:0"><use href="#map"/></svg>
+          <div class="st"><span>9:41</span><span>5G ▮▮▮</span></div>
+          <div class="scan" style="--d:.1s"></div>
+          <div class="sb"><span class="mag"></span><span class="typing" style="--d:.7s;animation-duration:.6s">西湖</span></div>
+          <div class="box" style="left:8px;top:30px;width:344px;height:48px;animation:show .01s calc(var(--z) + .3s) forwards,hide .01s calc(var(--z) + .6s) forwards"><b>搜索框</b><span class="cr" style="left:-4px;top:-4px"></span><span class="cr" style="right:-4px;bottom:-4px"></span></div>
+          <div class="kb" style="animation:kbUp .3s calc(var(--z) + .5s) both,kbDown .3s calc(var(--z) + 1.5s) forwards">
+            <div><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+            <div><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+            <div><span></span><span></span><span class="sp"></span><span></span><span></span></div>
+          </div>
+        </div>
+        <svg class="fish fp" style="offset-path:path('M180 220 L180 54');--d:.3s"><use href="#fish"/></svg>
+        <div class="rip" style="left:180px;top:54px;--d:.75s"></div>
+        <!-- human: answers the question -->
+        <div class="hf" style="offset-path:path('M128 230 L128 137');--d:2.5s"></div>
+        <div class="hf" style="offset-path:path('M258 230 L258 137');--d:3.6s"></div>
+        <!-- route sheet -->
+        <div class="frame" style="animation-duration:2.2s;animation-delay:calc(var(--z) + 4.2s)">
+          <svg width="360" height="620" style="position:absolute;left:0;top:0"><use href="#map"/></svg>
+          <div class="st"><span>9:41</span><span>5G ▮▮▮</span></div>
+          <div class="scan" style="--d:4.25s"></div>
+          <span class="pin pop" style="left:250px;top:150px;background:#E5484D;--d:4.4s"></span>
+          <div class="bs pop" style="--d:4.3s">
+            <div class="n">西湖</div><div class="s">湖畔景区 · 1.8 公里</div>
+            <div class="mode"><span>驾车 8 分钟</span><span>公交 15 分钟</span><span class="on">步行 25 分钟</span></div>
+            <div class="go">开始导航</div>
+          </div>
+          <div class="box" style="left:8px;top:570px;width:344px;height:44px;animation:show .01s calc(var(--z) + 5.3s) forwards,hide .01s calc(var(--z) + 5.7s) forwards"><b>开始导航</b><span class="cr" style="left:-4px;top:-4px"></span><span class="cr" style="right:-4px;bottom:-4px"></span></div>
+        </div>
+        <svg class="fish fp" style="offset-path:path('M180 520 L180 600');--d:5.2s"><use href="#fish"/></svg>
+        <div class="rip" style="left:180px;top:600px;--d:5.65s"></div>
+        <!-- navigating -->
+        <div class="frame" style="animation-duration:5.6s;animation-delay:calc(var(--z) + 6.4s)">
+          <svg width="360" height="620" style="position:absolute;left:0;top:0"><use href="#map"/></svg>
+          <svg width="360" height="620" style="position:absolute;left:0;top:0;pointer-events:none">
+            <path class="route" style="--d:6.6s;animation-duration:.9s" pathLength="100" d="M60,560 L60,440 L180,440 L180,200 L250,150" stroke="#2F7CF6" stroke-width="7" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <span class="pin" style="left:60px;top:560px;background:#34B36B"></span>
+          <span class="pin" style="left:250px;top:150px;background:#E5484D"></span>
+          <div class="mover" style="offset-path:path('M60 560 L60 440 L180 440 L180 200 L250 150');--d:6.9s"></div>
+          <div class="st"><span>9:41</span><span>5G ▮▮▮</span></div>
+          <div class="nb pop" style="--d:6.6s"><b>向北 400 米</b><span>沿湖滨路 · 步行导航中 · 剩余 1.6 公里</span></div>
+        </div>
+        <!-- the floating pill: asks a question, then goes green -->
+        <div class="win" style="left:20px;right:auto;animation:p4all 12s calc(var(--z) + 0s) both,spring .5s calc(var(--z) + .1s) both">
+          <div class="hdr">
+            <span class="pic"><svg class="fish" style="width:20px;height:20px;color:#BFE3FF"><use href="#fishm"/></svg></span>
+            <span class="dots"><i></i><i class="as" style="animation:show .01s calc(var(--z) + 1.6s) forwards,hide .01s calc(var(--z) + 4.2s) forwards"></i><i class="ok" style="animation:show .01s calc(var(--z) + 7.6s) forwards"></i></span>
+            <span class="sts">
+              <span style="animation:show .01s calc(var(--z) + .2s) forwards,hide .01s calc(var(--z) + .7s) forwards">第 1 步：打开地图</span>
+              <span style="animation:show .01s calc(var(--z) + .7s) forwards,hide .01s calc(var(--z) + 1.6s) forwards">第 2 步：输入「西湖」</span>
+              <span style="animation:show .01s calc(var(--z) + 1.6s) forwards,hide .01s calc(var(--z) + 4.2s) forwards">智能体提问</span>
+              <span style="animation:show .01s calc(var(--z) + 4.2s) forwards,hide .01s calc(var(--z) + 5.2s) forwards">第 3 步：选择步行路线</span>
+              <span style="animation:show .01s calc(var(--z) + 5.2s) forwards,hide .01s calc(var(--z) + 7.6s) forwards">第 4 步：点「开始导航」</span>
+              <span style="animation:show .01s calc(var(--z) + 7.6s) forwards">完成 · 已开始导航</span>
+            </span>
+            <span class="rb">–</span><span class="rb x">✕</span>
+          </div>
+          <div class="body" style="animation:bshow .01s calc(var(--z) + 1.6s) forwards,bhide .01s calc(var(--z) + 4.2s) forwards">
+            <div class="dt"><span style="animation:show .01s calc(var(--z) + 1.6s) forwards">走路去，还是坐车去？</span></div>
+            <div class="qin">
+              <div class="qi"><em style="animation:hide .01s calc(var(--z) + 3s) forwards">你的回答</em><span class="typing" style="--d:3s;animation-duration:.6s">走路</span></div>
+              <div class="qs">发送</div>
+            </div>
+          </div>
+        </div>
+      </div></div>
+    </section>
+
+    <!-- 5 · drawing -->
+    <section class="scene" style="--z:45s;animation-delay:45s;animation-duration:10s">
+      <h2 class="h1 pop" style="--d:.2s">想画个画？<small>也可以</small></h2>
+      <div class="quote pop" style="--d:.4s"><span><svg class="fish"><use href="#fish"/></svg>画一个落日和小鱼</span></div>
+      <div class="lg pop" style="--d:.3s;top:236px"><i>1</i><div>小窗收成小点，贴在屏幕边上<small>不挡画布，也随时能点回来</small></div></div>
+      <div class="lg pop" style="--d:2s;top:306px"><i>2</i><div>换颜色，一笔一笔画<small>橙色画太阳，蓝色画水和鱼</small></div></div>
+      <div class="lg ok pop" style="--d:6.6s;top:376px"><i>✓</i><div>完成 · 一幅落日与小鱼<small>它还会问：要不要再画一只？</small></div></div>
+
+      <div class="phone"><div class="notch"></div><div class="screen" style="background:#fff">
+        <div class="frame" style="animation-duration:10s;animation-delay:calc(var(--z) + 0s);background:#fff">
+          <div class="hd" style="background:#F2F3F5">画板</div><div class="st"><span>9:41</span><span>5G ▮▮▮</span></div>
+          <div class="scan" style="--d:.15s"></div>
+          <svg width="360" height="620" style="position:absolute;left:0;top:0;pointer-events:none">
+            <path class="str" style="--d:2.3s;animation-duration:1s" pathLength="100" d="M250,160 a46,46 0 1,0 .1,0" stroke="#F08A2E" stroke-width="7"/>
+            <path class="str" style="--d:3.7s;animation-duration:.5s" pathLength="100" d="M40,330 C90,322 140,338 190,330 S290,322 320,330" stroke="#2F7CF6" stroke-width="6"/>
+            <path class="str" style="--d:4.1s;animation-duration:.5s" pathLength="100" d="M60,365 C110,357 160,373 210,365 S300,357 330,365" stroke="#2F7CF6" stroke-width="6"/>
+            <path class="str" style="--d:4.5s;animation-duration:.5s" pathLength="100" d="M30,400 C80,392 130,408 180,400 S280,392 310,400" stroke="#2F7CF6" stroke-width="6"/>
+            <path class="str" style="--d:4.9s;animation-duration:.7s" pathLength="100" d="M70,470 C90,440 150,440 170,470 C150,500 90,500 70,470 Z" stroke="#2F7CF6" stroke-width="6"/>
+            <path class="str" style="--d:5.6s;animation-duration:.3s" pathLength="100" d="M72,470 L40,450 L50,470 L40,490 Z" stroke="#2F7CF6" stroke-width="5"/>
+            <circle class="pop" style="--d:6s" cx="150" cy="462" r="4" fill="#0E2440"/>
+          </svg>
+          <svg class="fish fp follow" style="offset-path:path('M250 160 a46 46 0 1 0 .1 0');--d:2.3s;animation-duration:1s"><use href="#fish"/></svg>
+          <svg class="fish fp follow" style="offset-path:path('M40 330 C90 322 140 338 190 330 S290 322 320 330');--d:3.7s;animation-duration:.5s"><use href="#fish"/></svg>
+          <svg class="fish fp follow" style="offset-path:path('M60 365 C110 357 160 373 210 365 S300 357 330 365');--d:4.1s;animation-duration:.5s"><use href="#fish"/></svg>
+          <svg class="fish fp follow" style="offset-path:path('M30 400 C80 392 130 408 180 400 S280 392 310 400');--d:4.5s;animation-duration:.5s"><use href="#fish"/></svg>
+          <svg class="fish fp follow" style="offset-path:path('M70 470 C90 440 150 440 170 470 C150 500 90 500 70 470');--d:4.9s;animation-duration:.7s"><use href="#fish"/></svg>
+          <svg class="fish fp follow" style="offset-path:path('M72 470 L40 450 L50 470 L40 490');--d:5.6s;animation-duration:.3s"><use href="#fish"/></svg>
+          <span class="spk" style="left:200px;top:90px;--d:6s"></span>
+          <span class="spk" style="left:290px;top:210px;--d:6.1s"></span>
+          <span class="spk" style="left:60px;top:300px;--d:6.2s"></span>
+          <span class="spk" style="left:200px;top:520px;--d:6.3s"></span>
+          <span class="spk" style="left:130px;top:430px;--d:6.15s"></span>
+          <div class="tb"><span style="background:#3D6EA5"></span><span style="background:#F08A2E"></span><span style="background:#2F7CF6"></span><span style="background:#34B36B"></span><span style="background:#111"></span></div>
+          <span class="onring" style="left:121px;top:579px;animation:show .01s calc(var(--z) + 2.1s) forwards,hide .01s calc(var(--z) + 3.5s) forwards"></span>
+          <span class="onring" style="left:167px;top:579px;animation:show .01s calc(var(--z) + 3.5s) forwards"></span>
+          <div class="box" style="left:116px;top:574px;width:36px;height:36px;animation:show .01s calc(var(--z) + 1.3s) forwards,hide .01s calc(var(--z) + 2.1s) forwards"><b>橙色</b><span class="cr" style="left:-4px;top:-4px"></span><span class="cr" style="right:-4px;bottom:-4px"></span></div>
+          <div class="box" style="left:162px;top:574px;width:36px;height:36px;animation:show .01s calc(var(--z) + 3s) forwards,hide .01s calc(var(--z) + 3.5s) forwards"><b>蓝色</b><span class="cr" style="left:-4px;top:-4px"></span><span class="cr" style="right:-4px;bottom:-4px"></span></div>
+        </div>
+        <svg class="fish fp" style="offset-path:path('M80 480 L134 592');--d:1.7s"><use href="#fish"/></svg>
+        <div class="rip" style="left:134px;top:592px;--d:2.15s"></div>
+        <svg class="fish fp" style="offset-path:path('M240 480 L180 592');--d:3.1s"><use href="#fish"/></svg>
+        <div class="rip" style="left:180px;top:592px;--d:3.55s"></div>
+        <!-- agent taps the edge tab to bring the window back -->
+        <svg class="fish fp" style="offset-path:path('M120 180 L30 84');--d:6.05s"><use href="#fish"/></svg>
+        <div class="rip" style="left:30px;top:84px;--d:6.5s"></div>
+        <div class="tab" style="top:60px;animation:show .01s calc(var(--z) + 1.3s) forwards,spring .4s calc(var(--z) + 1.3s) forwards,hide .01s calc(var(--z) + 6.5s) forwards">
+          <span class="pic"><svg class="fish" style="width:24px;height:24px;color:#BFE3FF"><use href="#fishm"/></svg></span>
+          <span class="dots"><i></i><i class="ok" style="animation:show .01s calc(var(--z) + 6.6s) forwards"></i></span>
+          <span class="rb">✕</span>
+        </div>
+        <div class="win" style="left:auto;right:10px;animation:p5all 10s calc(var(--z) + 0s) both,spring .5s calc(var(--z) + .1s) both,spring .5s calc(var(--z) + 6.6s) forwards">
+          <div class="hdr">
+            <span class="pic"><svg class="fish" style="width:20px;height:20px;color:#BFE3FF"><use href="#fishm"/></svg></span>
+            <span class="dots"><i></i><i class="ok" style="animation:show .01s calc(var(--z) + 6.6s) forwards"></i></span>
+            <span class="sts">
+              <span style="animation:show .01s calc(var(--z) + .1s) forwards,hide .01s calc(var(--z) + 6.6s) forwards">第 1 步：把小窗收起来，别挡画布</span>
+              <span style="animation:show .01s calc(var(--z) + 6.6s) forwards">完成 · 一幅落日与小鱼</span>
+            </span>
+            <span class="rb">–</span><span class="rb x">✕</span>
+          </div>
+        </div>
+      </div></div>
+    </section>
+
+    <!-- 6 · guide mode -->
+    <section class="scene" style="--z:55s;animation-delay:55s;animation-duration:9s">
+      <h2 class="h1 pop" style="--d:.2s">不太会用手机？<small>让小鱼带你</small></h2>
+      <div class="quote pop" style="--d:.4s"><span><svg class="fish"><use href="#fish"/></svg>教我怎么和妈妈视频</span></div>
+      <div class="lg guide pop" style="--d:.8s;top:236px"><i>☞</i><div>轮到你了 · 它说一步，你做一步——还会念出来<small>大字幕，一步只说一件事</small></div></div>
+      <div class="lg ok pop" style="--d:6.7s;top:306px"><i>✓</i><div>你点「完成」，它再接着看<small>现在，安心和妈妈聊吧</small></div></div>
+      <div class="chip pop" style="--d:7.2s;top:386px"><span><b>!</b>重要操作，先问过你</span></div>
+      <div class="chip pop" style="--d:7.6s;top:446px"><span><b>✕</b>随时叫停</span></div>
+      <div class="chip pop" style="--d:8s;top:506px"><span><b>✓</b>无需 Root，不改装手机</span></div>
+
+      <div class="phone"><div class="notch"></div><div class="screen" style="background:#F7F4EC">
+        <!-- big-button family app -->
+        <div class="frame" style="animation-duration:4s;animation-delay:calc(var(--z) + 0s)">
+          <div class="hd" style="background:#F7F4EC">家人</div><div class="st"><span>9:41</span><span>5G ▮▮▮</span></div>
+          <div class="scan" style="--d:.15s"></div>
+          <div class="gc pop" style="top:100px;background:#3D6EA5;--d:.3s">视频通话<small>打给妈妈</small></div>
+          <div class="gc pop" style="top:240px;background:#07C160;--d:.4s">发消息<small>给妈妈发文字</small></div>
+          <div class="ring" style="animation:ring 1.4s calc(var(--z) + 1.4s) infinite,hide .01s calc(var(--z) + 3.5s) forwards"></div>
+          <div class="co pop" style="animation:pop .4s calc(var(--z) + 1.8s) both,hide .01s calc(var(--z) + 3.5s) forwards">点这里 ›</div>
+          <div class="box" style="left:12px;top:92px;width:336px;height:136px;animation:show .01s calc(var(--z) + 1s) forwards,hide .01s calc(var(--z) + 1.4s) forwards"><b>视频通话</b><span class="cr" style="left:-4px;top:-4px"></span><span class="cr" style="right:-4px;bottom:-4px"></span></div>
+        </div>
+        <div class="hf" style="offset-path:path('M330 420 L180 160');--d:3s"></div>
+        <!-- calling -->
+        <div class="frame" style="animation-duration:5s;animation-delay:calc(var(--z) + 4s)">
+          <div style="position:absolute;inset:0;background:#fff"></div><div class="st"><span>9:41</span><span>5G ▮▮▮</span></div>
+          <div class="bigav"></div>
+          <div style="position:absolute;left:0;right:0;top:262px;text-align:center;font-size:26px;font-weight:800;color:#111">妈妈</div>
+          <div style="position:absolute;left:0;right:0;top:302px;text-align:center;font-size:15px;color:#666">正在呼叫…</div>
+          <div class="pop" style="position:absolute;left:0;right:0;top:300px;text-align:center;font-size:16px;color:#34B36B;font-weight:700;background:#fff;padding:3px 0;--d:4.9s">已接通 · 00:12</div>
+          <div class="cbtns"><span></span><span class="r"></span><span></span></div>
+        </div>
+        <!-- human: taps 完成 -->
+        <div class="hf" style="offset-path:path('M60 640 L162 578');--d:6s"></div>
+        <!-- sound waves: the phone reads the step aloud -->
+        <div class="wv" style="top:470px;animation:show .01s calc(var(--z) + 1s) forwards,hide .01s calc(var(--z) + 3.5s) forwards">
+          <i style="animation-delay:calc(var(--z) + 1s)"></i><i style="animation-delay:calc(var(--z) + 1.4s)"></i>
+        </div>
+        <!-- the floating pill: guide card, then green -->
+        <div class="win" style="left:30px;right:auto;animation:p6all 9s calc(var(--z) + 0s) both,spring .5s calc(var(--z) + .1s) both">
+          <div class="hdr">
+            <span class="pic"><svg class="fish" style="width:20px;height:20px;color:#BFE3FF"><use href="#fishm"/></svg></span>
+            <span class="dots"><i></i><i class="gd" style="animation:show .01s calc(var(--z) + .8s) forwards"></i><i class="ok" style="animation:show .01s calc(var(--z) + 6.7s) forwards"></i></span>
+            <span class="sts">
+              <span style="animation:show .01s calc(var(--z) + .1s) forwards,hide .01s calc(var(--z) + .8s) forwards">第 1 步：打开「家人」</span>
+              <span style="animation:show .01s calc(var(--z) + .8s) forwards,hide .01s calc(var(--z) + 6.7s) forwards">轮到你了</span>
+              <span style="animation:show .01s calc(var(--z) + 6.7s) forwards">完成 · 已和妈妈接通视频</span>
+            </span>
+            <span class="rb">–</span><span class="rb x">✕</span>
+          </div>
+          <div class="body" style="animation:bshow .01s calc(var(--z) + .8s) forwards,bhide .01s calc(var(--z) + 6.7s) forwards">
+            <div class="dt">
+              <span style="animation:show .01s calc(var(--z) + .8s) forwards,hide .01s calc(var(--z) + 5.3s) forwards">点蓝色的「视频通话」按钮，就在屏幕上方。</span>
+              <span style="animation:show .01s calc(var(--z) + 5.3s) forwards">已经接通啦。聊完以后，点「完成」。</span>
+            </div>
+            <div class="bbtns"><span class="y">完成</span></div>
+          </div>
+        </div>
+      </div></div>
+    </section>
+
+    <!-- 7 · ending -->
+    <section class="scene" style="--z:64s;animation-delay:64s;animation-duration:8s">
+      <svg class="fish endfish"><use href="#fish"/></svg>
+      <div class="e1 pop" style="--d:1s">深海小鱼 Anchovy</div>
+      <div class="e2 pop" style="--d:2s">你只管说，剩下的交给小鱼。</div>
+      <div class="e3 pop" style="--d:3s">ANCHOVY × ANDROID</div>
+    </section>
+
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+      <symbol id="map" viewBox="0 0 360 620">
+        <rect width="360" height="620" fill="#EEF3EC"/>
+        <path d="M150,0 C160,70 215,115 290,128 C330,135 360,128 360,118 L360,0Z" fill="#B5D3EE"/>
+        <rect x="20" y="330" width="110" height="90" rx="12" fill="#CDE6C3"/>
+        <g stroke="#fff" stroke-width="10" fill="none"><path d="M60,0 V620 M180,0 V620 M300,0 V620 M0,150 H360 M0,300 H360 M0,440 H360"/></g>
+        <g stroke="#F6D98A" stroke-width="12" fill="none"><path d="M180,0 V620 M0,300 H360"/></g>
+        <text x="262" y="52" font-size="16" font-weight="700" fill="#3A6B8A" text-anchor="middle">西湖</text>
+        <text x="75" y="380" font-size="12" font-weight="700" fill="#3A6B3A" text-anchor="middle">公园</text>
+        <text x="14" y="460" font-size="11" fill="#667">湖滨路</text>
+      </symbol>
+    </svg>
+  </div>
+  </div>
+
+  <div class="bar" id="bar">
+    <button id="pp" title="播放 / 暂停（空格）">❚❚</button>
+    <button id="rs" title="重新播放">↺</button>
+    <span id="time">0:00 / 1:12</span>
+    <input id="seek" type="range" min="0" max="72" step="0.01" value="0">
+    <label><input type="checkbox" id="loop" checked>循环</label>
+  </div>
+  <div class="hint" id="hint">点击画面或按空格暂停 · ← → 快退 / 快进 5 秒 · 拖动进度条可跳转</div>
+</div>
+
+<script>
+(function(){
+  var DUR=72, W=720, H=1280, outer=document.getElementById('outer'), stage=document.getElementById('stage'),
+      bar=document.getElementById('bar'), hint=document.getElementById('hint'),
+      seek=document.getElementById('seek'), pp=document.getElementById('pp'),
+      timeEl=document.getElementById('time'), loopEl=document.getElementById('loop');
+  var t=0, playing=true, last=performance.now(), seekDrag=false;
+
+  function fit(){
+    var availH=innerHeight - bar.offsetHeight - hint.offsetHeight - 44;
+    var s=Math.min(innerWidth*0.96/W, availH/H);
+    if(!(s>0)) s=Math.min(innerWidth*0.96/W, 0.5);
+    stage.style.transform='scale('+s+')';
+    outer.style.width=(W*s)+'px';
+    outer.style.height=(H*s)+'px';
+  }
+  addEventListener('resize',fit); fit();
+
+  function fmt(s){ s=Math.max(0,Math.floor(s)); return Math.floor(s/60)+':'+('0'+(s%60)).slice(-2); }
+
+  function render(){
+    var ms=t*1000;
+    var anims=stage.getAnimations({subtree:true});
+    for(var i=0;i<anims.length;i++){ anims[i].pause(); anims[i].currentTime=ms; }
+    if(!seekDrag) seek.value=t;
+    timeEl.textContent=fmt(t)+' / '+fmt(DUR);
+  }
+  function setPlaying(p){ playing=p; pp.textContent=p?'❚❚':'▶'; }
+  function tick(now){
+    var dt=(now-last)/1000; last=now;
+    if(playing && !seekDrag){
+      t+=dt;
+      if(t>=DUR){ if(loopEl.checked){ t=t%DUR; } else { t=DUR; setPlaying(false); } }
+    }
+    render();
+    requestAnimationFrame(tick);
+  }
+
+  seek.addEventListener('input',function(){ seekDrag=true; t=+seek.value; });
+  seek.addEventListener('change',function(){ seekDrag=false; });
+  stage.addEventListener('click',function(){ if(t>=DUR && !loopEl.checked){ t=0; setPlaying(true); } else setPlaying(!playing); });
+  pp.addEventListener('click',function(){ if(!playing && t>=DUR) t=0; setPlaying(!playing); });
+  document.getElementById('rs').addEventListener('click',function(){ t=0; setPlaying(true); });
+  addEventListener('keydown',function(e){
+    if(e.code==='Space'){ e.preventDefault(); if(!playing && t>=DUR) t=0; setPlaying(!playing); }
+    if(e.code==='ArrowRight'){ t=Math.min(DUR,t+5); }
+    if(e.code==='ArrowLeft'){ t=Math.max(0,t-5); }
+  });
+  var q=location.search.match(/[?&]t=([\d.]+)/);
+  if(q){ t=Math.min(DUR,+q[1]); }
+  if(/[?&]pause\b/.test(location.search)){ setPlaying(false); }
+  requestAnimationFrame(tick);
+})();
+</script>
+</body>
+</html>

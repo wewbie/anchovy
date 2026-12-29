@@ -1,0 +1,8 @@
+.gradle/
+build/
+local.properties
+.idea/
+*.iml
+.kotlin/
+# Speech model (encoder is ~182 MB, over GitHub's limit); a build without it downloads it on first use
+app/src/main/assets/speech-model/

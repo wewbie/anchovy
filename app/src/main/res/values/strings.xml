@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Anchovy</string>
+    <string name="accessibility_service_label">Anchovy agent</string>
+    <string name="accessibility_service_description">Lets Anchovy look at the screen and tap, type and swipe on your behalf to carry out the tasks you type in the app. It only acts while a task you started is running. Screenshots are sent to the AI model you configured.</string>
+</resources>

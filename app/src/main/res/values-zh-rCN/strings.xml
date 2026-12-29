@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Anchovy</string>
+    <string name="accessibility_service_label">Anchovy agent</string>
+    <string name="accessibility_service_description">让 Anchovy 查看屏幕，并代你点按、输入和滑动，以完成你在应用中输入的任务。它只在你发起的任务运行期间操作。截图会发送给你配置的 AI 模型。</string>
+</resources>

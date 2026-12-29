@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- bubbles -->
+    <path
+        android:fillColor="#B9CADB"
+        android:pathData="M94,38 m-3.5,0 a3.5,3.5 0 1,0 7,0 a3.5,3.5 0 1,0 -7,0" />
+    <path
+        android:fillColor="#B9CADB"
+        android:pathData="M98,26 m-2.2,0 a2.2,2.2 0 1,0 4.4,0 a2.2,2.2 0 1,0 -4.4,0" />
+    <!-- tail -->
+    <path
+        android:fillColor="#9DBEE3"
+        android:pathData="M33,54 L8,32 L14,54 L8,76 Z" />
+    <!-- dorsal fin -->
+    <path
+        android:fillColor="#9DBEE3"
+        android:pathData="M41,37 C47,22 58,22 66,34 C57,32.5 49,34 41,37 Z" />
+    <!-- pelvic fin -->
+    <path
+        android:fillColor="#9DBEE3"
+        android:pathData="M46,74 C51,85 60,86 66,80 C59,81 52,78 46,74 Z" />
+    <!-- body -->
+    <path
+        android:fillColor="#F4F1E8"
+        android:pathData="M90,54 C79,31 48,29 28,54 C48,79 79,77 90,54 Z" />
+    <!-- lateral stripe -->
+    <path
+        android:fillColor="#B9CADB"
+        android:pathData="M86,53.5 C72,48.5 52,48.5 31,53.5 C52,58.5 72,58.5 86,53.5 Z" />
+    <!-- eye -->
+    <path
+        android:fillColor="#1C3A5E"
+        android:pathData="M77,47 m-4,0 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M78.5,45.5 m-1.2,0 a1.2,1.2 0 1,0 2.4,0 a1.2,1.2 0 1,0 -2.4,0" />
+</vector>

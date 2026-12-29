@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="24dp"
+    android:height="24dp"
+    android:viewportWidth="24"
+    android:viewportHeight="24">
+    <!-- tail -->
+    <path
+        android:fillColor="#2A5383"
+        android:pathData="M7.5,12 L2,7.5 L3.2,12 L2,16.5 Z" />
+    <!-- dorsal fin -->
+    <path
+        android:fillColor="#2A5383"
+        android:pathData="M9.5,7.9 C11,4.6 13.5,4.4 15.2,7.2 C13.3,7.1 11.3,7.4 9.5,7.9 Z" />
+    <!-- pelvic fin -->
+    <path
+        android:fillColor="#2A5383"
+        android:pathData="M10.5,17 C11.5,19.6 13.5,19.8 15,18.4 C13.4,18.5 11.9,18 10.5,17 Z" />
+    <!-- body: blue back -->
+    <path
+        android:fillColor="#3D6EA5"
+        android:pathData="M20,12 C17.5,7 11,5.5 6,12 C11,18.5 17.5,17 20,12 Z" />
+    <!-- silver belly -->
+    <path
+        android:fillColor="#E8EEF3"
+        android:pathData="M20,12 C17.5,17 11,18.5 6,12 C11,13.6 17.5,13.4 20,12 Z" />
+    <!-- silver lateral stripe -->
+    <path
+        android:fillColor="#B9CADB"
+        android:pathData="M19.2,11.9 C16,10.6 11,10.6 6.6,11.9 C11,13.2 16,13.2 19.2,11.9 Z" />
+    <!-- eye -->
+    <path
+        android:fillColor="#0E2440"
+        android:pathData="M17.2,10.4 m-1.1,0 a1.1,1.1 0 1,0 2.2,0 a1.1,1.1 0 1,0 -2.2,0" />
+    <path
+        android:fillColor="#FFFFFFFF"
+        android:pathData="M17.55,10.0 m-0.35,0 a0.35,0.35 0 1,0 0.7,0 a0.35,0.35 0 1,0 -0.7,0" />
+</vector>
