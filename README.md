@@ -13,6 +13,7 @@ Anchovy is an Android app that carries out tasks in other apps on your phone. Yo
 
 - Android 11 (API 30) or newer.
 - An API key for an OpenAI-compatible model provider.
+- Recommended models: **DeepSeek V4.1 Flash, Hy4.1 Flash, Hy4 Flash**.
 
 ## Setup
 
@@ -62,6 +63,9 @@ To run the unit tests:
 
 - [sherpa-onnx](https://github.com/k2-fsa/sherpa-onnx) v2.0.4 (Apache-2.0), bundled as `app/libs/sherpa-onnx-2.0.4.aar`.
 - The `sherpa-onnx-streaming-zipformer-bilingual-zh-en-2023-02-20` speech model, which is not included in this repository.
+
+## AI
+Made with GLM-5.4 and DeepSeek V4.1 Flash 1214.
 
 ## Licence
 
